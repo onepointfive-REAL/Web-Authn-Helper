@@ -12,7 +12,7 @@ const WebAuthnHelper = (() => {
         return buf;
     }
 
-    async function register(deviceType = 1, email = "demo@example.com", userName = "Demo User") {
+    async function register(deviceType = 1, email = "demo@example.com", userName = "Demo User", saveLocally = true) {
         const challenge = crypto.getRandomValues(new Uint8Array(32));
         const publicKey = {
             challenge: challenge,
@@ -41,9 +41,11 @@ const WebAuthnHelper = (() => {
 
         try {
             const cred = await navigator.credentials.create({ publicKey });
-            const credBase64 = encodeBase64(cred.rawId);
-            localStorage.setItem("webauthnKey", credBase64);
-            localStorage.setItem("webauthnDeviceType", deviceType);
+            const credBase64 = encodeBase64(cred.rawId
+            if (saveLocally) {
+                localStorage.setItem("webauthnKey", credBase64);
+                localStorage.setItem("webauthnDeviceType", deviceType);
+            }
             if (typeof registerSuccess === "function") registerSuccess(cred, credBase64, deviceType);
         } catch (err) {
             if (typeof registerFail === "function") registerFail(err);
