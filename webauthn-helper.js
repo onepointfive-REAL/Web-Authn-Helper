@@ -41,7 +41,7 @@ const WebAuthnHelper = (() => {
 
         try {
             const cred = await navigator.credentials.create({ publicKey });
-            const credBase64 = encodeBase64(cred.rawId
+            const credBase64 = encodeBase64(cred.rawId);
             if (saveLocally) {
                 localStorage.setItem("webauthnKey", credBase64);
                 localStorage.setItem("webauthnDeviceType", deviceType);
