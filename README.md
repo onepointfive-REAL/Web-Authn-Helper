@@ -71,6 +71,9 @@ WebAuthnHelper.register(1, "me@example.com", "My Name");
 
 // Register USB/NFC only
 WebAuthnHelper.register(2, "me@example.com", "My Name");
+
+// Register all without saving to localStorage (callback needed, to get base64 cred)
+WebAuthnHelper.register(1, "me@example.com", "My Name", false);
 ```
 
 | Parameter  | Description                                                                    |
@@ -78,6 +81,7 @@ WebAuthnHelper.register(2, "me@example.com", "My Name");
 | deviceType | `1` = all authenticators , `2` = external security keys only                   |
 | email      | user identifier                                                                |
 | username   | display name                                                                   |
+| saveLocally| `false` = don't save locally, `true` = save locally. Defaults to true.         |
 
 `registerSuccess` will receive the **credential object**, **Base64 rawId**, and **device type** used.
 
@@ -89,7 +93,7 @@ WebAuthnHelper.register(2, "me@example.com", "My Name");
 // Login with stored key
 WebAuthnHelper.login();
 
-// Login with a specific rawId (Base64)
+// Login with a specific rawId (Base64), recommended for saveLocally off users
 WebAuthnHelper.loginWithBase64Cred("BASE64_RAWID_HERE", DEVICE_ID_HERE);
 ```
 
