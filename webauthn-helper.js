@@ -12,11 +12,12 @@ const WebAuthnHelper = (() => {
         return buf;
     }
 
-    async function register(deviceType = 1, email = "demo@example.com", userName = "Demo User", saveLocally = true, rp = "Demo") {
+    async function register(deviceType = 1, email = "demo@example.com", userName = "Demo User", saveLocally = true, rpname = "Demo") {
         const challenge = crypto.getRandomValues(new Uint8Array(32));
+        const rpConfig = { name: rpname };
         const publicKey = {
             challenge: challenge,
-            rp: { name: rp },
+            rp: rpConfig,
             user: {
                 id: new TextEncoder().encode(email),
                 name: email,
@@ -46,19 +47,18 @@ const WebAuthnHelper = (() => {
                 localStorage.setItem("webauthnKey", credBase64);
                 localStorage.setItem("webauthnDeviceType", deviceType);
             }
-            const publicKey = typeof cred.response.getPublicKey === "function"
+
+            const publicKeyBuf = typeof cred.response.getPublicKey === "function"
                 ? cred.response.getPublicKey()
                 : null;
-            
-            const publicKeyBase64 = publicKey
-                ? btoa(String.fromCharCode(...new Uint8Array(publicKey)))
-                : null;
-            
+            const publicKeyBase64 = publicKeyBuf ? encodeBase64(publicKeyBuf) : null;
             const publicKeyAlgorithm = typeof cred.response.getPublicKeyAlgorithm === "function"
                 ? cred.response.getPublicKeyAlgorithm()
                 : null;
-            
-            if (typeof registerSuccess === "function") registerSuccess(cred, credBase64, deviceType, publicKeyBase64, publicKeyAlgorithm);
+
+            if (typeof registerSuccess === "function") {
+                registerSuccess(cred, credBase64, deviceType, publicKeyBase64, publicKeyAlgorithm);
+            }
         } catch (err) {
             if (typeof registerFail === "function") registerFail(err);
         }
