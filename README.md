@@ -74,6 +74,9 @@ WebAuthnHelper.register(2, "me@example.com", "My Name");
 
 // Register all without saving to localStorage (callback needed, to get base64 cred)
 WebAuthnHelper.register(1, "me@example.com", "My Name", false);
+
+// Register all with rpId
+WebAuthnHelper.register(1, "me@example.com", "My Name", true, "example.com");
 ```
 
 | Parameter  | Description                                                                    |
@@ -82,6 +85,7 @@ WebAuthnHelper.register(1, "me@example.com", "My Name", false);
 | email      | user identifier                                                                |
 | username   | display name                                                                   |
 | saveLocally| `false` = don't save locally, `true` = save locally. Defaults to true.         |
+| rpId       | Relying Party Identifier, defaults to "Demo"                                   |
 
 `registerSuccess` will receive the **credential object**, **Base64 rawId**, and **device type** used.
 
