@@ -145,7 +145,7 @@ WebAuthnHelper.clear();
 
 <div id="output"></div>
 
-<script src="webauthn-helper.js"></script>
+<script src="./webauthn-helper.js"></script>
 <script>
 const output = document.getElementById("output");
 function show(msg) { output.textContent = msg; }
