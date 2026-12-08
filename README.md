@@ -36,8 +36,8 @@ Or use
 ### Callbacks (optional, recommended)
 
 ```javascript
-function registerSuccess(cred, base64Cred, deviceType) {
-    console.log("REGISTER SUCCESS", base64Cred, deviceType);
+function registerSuccess(cred, base64Cred, deviceType, publicKeyBase64, publicKeyAlgorithm) {
+    console.log("REGISTER SUCCESS", base64Cred, publicKeyBase64, publicKeyAlgorithm, deviceType);
 }
 
 function registerFail(err) {
@@ -85,9 +85,9 @@ WebAuthnHelper.register(1, "me@example.com", "My Name", true, "example.com");
 | email      | user identifier                                                                |
 | username   | display name                                                                   |
 | saveLocally| `false` = don't save locally, `true` = save locally. Defaults to true.         |
-| rpId       | Relying Party Identifier, defaults to "Demo"                                   |
+| rpName     | Relying Party Identifier Name, defaults to "Demo"                              |
 
-`registerSuccess` will receive the **credential object**, **Base64 rawId**, and **device type** used.
+`registerSuccess` will receive the **credential object**, **Base64 rawId**, **Base64 Public Key**, **Public Key Algorithm**, and **device type** used.
 
 ---
 
@@ -151,8 +151,8 @@ const output = document.getElementById("output");
 function show(msg) { output.textContent = msg; }
 
 // Callbacks
-function registerSuccess(cred, base64Cred, deviceType) {
-    show(`REGISTER SUCCESS\nBase64 rawId: ${base64Cred}\nDevice Type: ${deviceType}`);
+function registerSuccess(cred, base64Cred, deviceType, publicKeyBase64, publicKeyAlgorithm) {
+    show(`REGISTER SUCCESS\nBase64 rawId: ${base64Cred}\nBase64 Public Key: ${publicKeyBase64}\nPublic Key Algorithm: ${publicKeyAlgorithm}\nDevice Type: ${deviceType}`);
 }
 function registerFail(err) { show("REGISTER FAIL: " + err); }
 function loginSuccess(assertion, base64Cred, deviceType) {
