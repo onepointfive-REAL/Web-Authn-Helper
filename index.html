@@ -24,11 +24,14 @@
 
 <h2>WebAuthn Helper Demo</h2>
 
-<button onclick="WebAuthnHelper.register(1,'me@example.com','My Name')">Register All Devices</button>
-<button onclick="WebAuthnHelper.register(2,'me@example.com','My Name')">Register USB Only</button>
-<button onclick="WebAuthnHelper.login()">Login</button>
+<button onclick="WebAuthnHelper.register(1,'me@example.com','My Name',document.getElementById('saveLocally').checked)">Register All Devices</button>
+<button onclick="WebAuthnHelper.register(2,'me@example.com','My Name',document.getElementById('saveLocally').checked)">Register USB Only</button><button onclick="WebAuthnHelper.login()">Login</button>
 <button onclick="WebAuthnHelper.clear()">Clear Key</button>
-
+<label>
+    <input type="checkbox" id="saveLocally">
+    Save Locally
+</label>
+    
 <hr>
 
 <h3>Login With RawId</h3>
