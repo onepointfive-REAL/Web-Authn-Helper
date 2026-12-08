@@ -37,8 +37,8 @@ function registerSuccess(cred, base64Cred, deviceType) {
     show(`REGISTER SUCCESS\nBase64 rawId: ${base64Cred}\nDevice Type: ${deviceType}`);
 }
 function registerFail(err) { show("REGISTER FAIL: " + err); }
-function loginSuccess(assertion, base64Cred, deviceType) {
-    show(`LOGIN SUCCESS\nBase64 rawId: ${base64Cred}\nDevice Type: ${deviceType}`);
+function loginSuccess(assertion, base64Cred, deviceType, publicKeyBase64, publicKeyAlgorithm) {
+    show(`LOGIN SUCCESS\nBase64 rawId: ${base64Cred}\nDevice Type: ${deviceType}\Base64 Public Key: ${publicKeyBase64}\nPublic Key Algorithm: ${publicKeyAlgorithm}`);
 }
 function loginFail(err) { show("LOGIN FAIL: " + err); }
 function loginFailedNotRegistered() { show("LOGIN FAIL: No key registered"); }
