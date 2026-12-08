@@ -46,7 +46,19 @@ const WebAuthnHelper = (() => {
                 localStorage.setItem("webauthnKey", credBase64);
                 localStorage.setItem("webauthnDeviceType", deviceType);
             }
-            if (typeof registerSuccess === "function") registerSuccess(cred, credBase64, deviceType);
+            const publicKey = typeof cred.response.getPublicKey === "function"
+                ? cred.response.getPublicKey()
+                : null;
+            
+            const publicKeyBase64 = publicKey
+                ? btoa(String.fromCharCode(...new Uint8Array(publicKey)))
+                : null;
+            
+            const publicKeyAlgorithm = typeof cred.response.getPublicKeyAlgorithm === "function"
+                ? cred.response.getPublicKeyAlgorithm()
+                : null;
+            
+            if (typeof registerSuccess === "function") registerSuccess(cred, credBase64, deviceType, publicKeyBase64, publicKeyAlgorithm);
         } catch (err) {
             if (typeof registerFail === "function") registerFail(err);
         }
