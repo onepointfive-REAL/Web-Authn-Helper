@@ -89,6 +89,8 @@ WebAuthnHelper.register(1, "me@example.com", "My Name", true, "example.com");
 
 `registerSuccess` will receive the **credential object**, **Base64 rawId**, **Base64 Public Key**, **Public Key Algorithm**, and **device type** used.
 
+**`rpId` is not included for simplicity.**
+
 ---
 
 ### Login
