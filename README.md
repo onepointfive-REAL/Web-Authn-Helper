@@ -85,7 +85,7 @@ WebAuthnHelper.register(1, "me@example.com", "My Name", true, "example.com");
 | email      | user identifier                                                                |
 | username   | display name                                                                   |
 | saveLocally| `false` = don't save locally, `true` = save locally. Defaults to true.         |
-| rpName     | Relying Party Identifier Name, defaults to "Demo"                              |
+| rpName     | Relying Party Identifier Name, defaults to `Demo`                              |
 
 `registerSuccess` will receive the **credential object**, **Base64 rawId**, **Base64 Public Key**, **Public Key Algorithm**, and **device type** used.
 
