@@ -12,11 +12,11 @@ const WebAuthnHelper = (() => {
         return buf;
     }
 
-    async function register(deviceType = 1, email = "demo@example.com", userName = "Demo User", saveLocally = true) {
+    async function register(deviceType = 1, email = "demo@example.com", userName = "Demo User", saveLocally = true, rp = "Demo") {
         const challenge = crypto.getRandomValues(new Uint8Array(32));
         const publicKey = {
             challenge: challenge,
-            rp: { name: "Demo" },
+            rp: { name: rp },
             user: {
                 id: new TextEncoder().encode(email),
                 name: email,
